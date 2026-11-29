@@ -14,10 +14,11 @@ and reload any open YouTube tabs.
 
 - `content.css` hides an open chat while the page is marked with `<html data-chat-off>`,
   so the chat never flashes on screen.
-- `content.js` marks the page as early as possible, closes the chat with YouTube's own
-  close button (so the player gets the space back in fullscreen), then removes the mark
-  and stops watching the page. It starts again on every in-app navigation
-  (`yt-navigate-start`), and gives up 3 seconds after a page without an open chat.
+- `content.js` marks the page as early as possible and closes the chat with YouTube's own
+  close button whenever it opens (so the player gets the space back in fullscreen).
+  YouTube reuses the chat between videos and reopens it shortly after navigating, so the
+  script stays on duty until your first click or 3 seconds after the page has settled,
+  then removes the mark and stops watching. It starts again on every in-app navigation.
 
 No permissions, no background script, no popup, no network requests.
 
