@@ -1,0 +1,4 @@
+/* Keep an open live chat out of sight until content.js has closed it. */
+html[data-chat-off] ytd-live-chat-frame#chat:not([collapsed]) {
+  display: none;
+}
